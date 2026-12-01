@@ -1,14 +1,15 @@
-# SmartEdu-AI Setup
+# SMARTEDU-AI Setup Guide
 
-## Windows Local Setup
+## 1. Windows Local Setup
 
-1. Install Python 3.12 or newer.
-2. Open PowerShell in the SmartEdu-AI folder.
-3. Create a virtual environment.
-4. Install requirements.
-5. Copy `.env.example` to `.env`.
-6. Seed demo records.
-7. Start Uvicorn.
+1. Python 3.12 ya newer install karein.
+2. VS Code me SMARTEDU-AI folder open karein.
+3. PowerShell me project ke root folder par aayein.
+4. Virtual environment create aur activate karein.
+5. Python dependencies install karein.
+6. `.env.example` ko `.env` me copy karein.
+7. Demo records seed karein.
+8. FastAPI server start karein.
 
 ```powershell
 py -m venv .venv

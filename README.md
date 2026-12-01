@@ -2,7 +2,7 @@
 
 **AI-Based Student Performance Monitoring & Analysis System**
 
-Developer: Manvendra Singh Tomar  
+Developer: Manvendra Singh Tomar
 Project: B.Tech CSE College Major Project
 
 SMARTEDU-AI is a college MVP for student performance monitoring, attendance analysis, academic risk identification, study recommendations, What-If simulation, and an explainable rule-based AI Coach.

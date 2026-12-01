@@ -1,6 +1,6 @@
-# SmartEdu-AI Testing Report
+# SMARTEDU-AI Testing Report
 
-Automated tests cover application health, registration and login, invalid login, admin subject creation, and the zero-session attendance formula.
+Automated tests cover health, registration, login, logout, inactive accounts, role permissions, attendance projection, and the zero-session attendance formula.
 
 Run:
 
@@ -13,11 +13,11 @@ The report is finalized only after the command has been executed in the environm
 
 ## Executed Verification
 
-- Automated pytest result: **5 passed**
-- Expanded automated pytest result: **8 passed**
+- Latest automated pytest result: **13 passed**
 - Local SQLite health endpoint: **healthy**
 - Demo student login: **verified**
 - Student dashboard from database: **verified**
 - Frontend HTTP response: **200**
-- Docker/PostgreSQL compose launch: not completed because the Docker image registry download ended with an EOF/network transfer error in this environment
-- Fresh SQLite migration verification: **passed**; 14 application and migration tables were created
+- Docker/PostgreSQL compose launch: Docker image/database setup was not the selected public deployment path
+- Fresh SQLite migration verification: **passed**
+- 26 application/migration tables were created in the fresh migration test

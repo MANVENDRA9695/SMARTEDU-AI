@@ -1,8 +1,8 @@
-# SmartEdu-AI Explainable Analysis
+# SMARTEDU-AI Explainable Analysis
 
 ## Current Implementation
 
-The application uses a rule-based explainable analysis engine. This is intentional and avoids falsely claiming a trained ML model.
+SMARTEDU-AI MVP me transparent rule-based analysis engine use hota hai. Isse trained machine-learning model falsely claim nahi kiya jata.
 
 ## Inputs
 

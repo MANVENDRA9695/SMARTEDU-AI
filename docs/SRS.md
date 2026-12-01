@@ -1,4 +1,4 @@
-# SmartEdu-AI Software Requirements Specification
+# SMARTEDU-AI Software Requirements Specification
 
 ## Project Information
 
@@ -6,9 +6,13 @@
 - Developer: Manvendra Singh Tomar
 - Course: B.Tech Computer Science and Engineering
 
-## Problem Statement
+## 1. Project Overview
 
-Student progress is commonly spread across attendance registers, marks records, and separate coding platforms. SmartEdu-AI centralizes authorized data and provides explainable performance insights.
+SMARTEDU-AI ek web-based academic monitoring system hai jo student attendance, assessment marks, coding activity, aur syllabus progress ko ek central portal par organize karta hai.
+
+## 2. Problem Statement
+
+Student ki progress information attendance register, marksheets, aur coding platforms me alag-alag hoti hai. SMARTEDU-AI authorized role-based access ke through ye data ek saath dikhata hai aur explainable study insights generate karta hai.
 
 ## Functional Requirements
 

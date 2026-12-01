@@ -41,7 +41,7 @@ Database credentials are supplied by Render through `DATABASE_URL`.
 
 ## Start Behavior
 
-Each container start:
+Every Render native service start:
 
 1. Runs Alembic migrations.
 2. Seeds demo records using idempotent checks.

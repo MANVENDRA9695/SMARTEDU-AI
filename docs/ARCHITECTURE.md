@@ -1,4 +1,4 @@
-# SmartEdu-AI Architecture
+# SMARTEDU-AI Architecture
 
 ```text
 Browser / Plain HTML-CSS-JavaScript
@@ -12,7 +12,7 @@ FastAPI Backend
   |-- CSV report service
              |
              v
-SQLite locally / PostgreSQL through Docker
+SQLite locally / Render managed PostgreSQL in public deployment
 ```
 
 ## Database Relationships
