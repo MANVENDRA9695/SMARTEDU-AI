@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMARTEDU-AI</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div id="login-view" class="login-shell">
+    <section class="login-brand">
+      <div class="brand-icon">S</div>
+      <h1>SMARTEDU-AI</h1>
+      <p>AI-Based Student Performance Monitoring & Analysis System</p>
+      <div class="brand-pills"><span>Attendance</span><span>Academics</span><span>Coding</span></div>
+    </section>
+    <section class="login-card">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2>Sign in to your account</h2>
+      <form id="login-form">
+        <label>Email address or enrollment/roll number</label>
+        <input id="email" type="email" value="admin@smartedu.demo" required>
+        <label>Password</label>
+        <input id="password" type="password" value="Admin@123" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="demo-note">Demo accounts are created only by the seed script.</p>
+      <p><a href="/register">Register a student account</a></p>
+      <div id="login-error" class="error"></div>
+    </section>
+  </div>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon small">S</div><strong>SMARTEDU-AI</strong></div>
+      <nav>
+        <button class="nav active" data-section="dashboard">Dashboard</button>
+        <button class="nav" data-section="profile">Student Profile</button>
+        <button class="nav" data-section="attendance">Attendance</button>
+        <button class="nav" data-section="academic">Academic</button>
+        <button class="nav" data-section="coding">Coding</button>
+        <button class="nav" data-section="insights">AI Insights</button>
+        <button class="nav" data-section="exams">Exams</button>
+        <button class="nav" data-section="syllabus">Syllabus & Topics</button>
+        <button class="nav" data-section="whatif">What-If</button>
+        <button class="nav" data-section="coach">AI Coach</button>
+        <button class="nav" data-section="reports">Reports</button>
+        <button class="nav admin-only" data-section="users">User Management</button>
+        <button class="nav admin-only" data-section="subjects">Subject Management</button>
+      </nav>
+      <button id="logout" class="logout">Sign out</button>
+    </aside>
+    <main>
+      <header>
+        <div><p class="eyebrow">PERFORMANCE PORTAL</p><h1 id="page-title">Dashboard</h1></div>
+        <div id="user-label" class="user-label"></div>
+      </header>
+
+      <section id="dashboard-section" class="section">
+        <div id="dashboard-content"></div>
+      </section>
+
+      <section id="profile-section" class="section hidden"></section>
+      <section id="attendance-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>Attendance Overview</h2></div>
+          <div id="attendance-content"></div>
+          <form id="attendance-form" class="data-form teacher-only">
+            <input name="session_id" type="number" placeholder="Class session ID" required>
+            <input name="student_id" type="number" placeholder="Student profile ID" required>
+            <select name="status"><option value="present">Present</option><option value="absent">Absent</option></select>
+            <input name="remarks" placeholder="Remarks">
+            <button type="submit">Save Attendance</button>
+          </form>
+          <form id="attendance-projection-form" class="data-form">
+            <input name="subject_id" type="number" placeholder="Subject ID" required>
+            <input name="upcoming_lectures" type="number" min="0" value="10" required>
+            <input name="required_percent" type="number" min="1" max="100" value="75" required>
+            <button type="submit">Project Attendance</button>
+          </form>
+        </article>
+      </section>
+      <section id="academic-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>Academic Performance</h2></div>
+          <div id="academic-content"></div>
+          <form id="assessment-form" class="data-form teacher-only">
+            <input name="subject_id" type="number" placeholder="Subject ID" required>
+            <input name="title" placeholder="Assessment title" required>
+            <input name="assessment_type" placeholder="Type: Midterm" required>
+            <input name="maximum_marks" type="number" min="1" value="100" required>
+            <input name="assessment_date" type="date" required>
+            <button type="submit">Create Assessment</button>
+          </form>
+          <form id="marks-form" class="data-form teacher-only">
+            <input name="student_id" type="number" placeholder="Student profile ID" required>
+            <input name="assessment_id" type="number" placeholder="Assessment ID" required>
+            <input name="obtained_marks" type="number" min="0" step="0.1" placeholder="Obtained marks" required>
+            <button type="submit">Save Marks</button>
+          </form>
+        </article>
+      </section>
+      <section id="coding-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>Coding Activity</h2></div>
+          <div id="coding-content"></div>
+          <form id="coding-form" class="data-form">
+            <input name="student_id" type="number" placeholder="Student profile ID" required>
+            <input name="platform" value="GitHub" required>
+            <input name="activity_date" type="date" required>
+            <input name="problems_solved" type="number" min="0" value="0" required>
+            <input name="submissions" type="number" min="0" value="0" required>
+            <select name="source"><option>manual</option><option>imported</option><option>api</option></select>
+            <button type="submit">Add Activity</button>
+          </form>
+        </article>
+      </section>
+      <section id="insights-section" class="section hidden">
+        <article class="panel"><div class="panel-head"><h2>Explainable Performance Insights</h2></div><div id="insights-content"></div></article>
+      </section>
+      <section id="exams-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>Assessments and Exams</h2></div>
+          <div id="exams-content"></div>
+          <form id="exam-form" class="data-form teacher-only">
+            <input name="subject_id" type="number" placeholder="Subject ID" required>
+            <input name="title" placeholder="Exam title" required>
+            <input name="exam_date" type="date" required>
+            <input name="maximum_marks" type="number" min="1" value="100" required>
+            <input name="description" placeholder="Optional description">
+            <button type="submit">Create Exam</button>
+          </form>
+        </article>
+      </section>
+      <section id="syllabus-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>Syllabus and Weak Topics</h2></div>
+          <div id="syllabus-content"></div>
+          <form id="syllabus-unit-form" class="data-form teacher-only">
+            <input name="subject_id" type="number" placeholder="Subject ID" required>
+            <input name="title" placeholder="Unit title" required>
+            <input name="sequence_number" type="number" min="1" value="1" required>
+            <button type="submit">Add Unit</button>
+          </form>
+          <form id="syllabus-topic-form" class="data-form teacher-only">
+            <input name="unit_id" type="number" placeholder="Unit ID" required>
+            <input name="title" placeholder="Topic title" required>
+            <input name="subtopic" placeholder="Subtopic">
+            <select name="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select>
+            <button type="submit">Add Topic</button>
+          </form>
+        </article>
+      </section>
+      <section id="whatif-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>What-If Simulator</h2></div>
+          <form id="whatif-form" class="data-form">
+            <input name="next_assessment_score" type="number" min="0" max="100" placeholder="Next assessment score %">
+            <input name="remaining_attendance_percent" type="number" min="0" max="100" placeholder="Remaining attendance %">
+            <input name="weak_topic_study_hours" type="number" min="0" max="200" step="0.5" placeholder="Study hours">
+            <button type="submit">Run Simulation</button>
+          </form>
+          <div id="whatif-content"></div>
+        </article>
+      </section>
+      <section id="coach-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>AI Academic Coach</h2></div>
+          <form id="coach-form" class="data-form">
+            <input name="question" placeholder="Which subject should I focus on?" required>
+            <button type="submit">Ask Coach</button>
+          </form>
+          <div id="coach-content" class="panel-body"></div>
+        </article>
+      </section>
+      <section id="reports-section" class="section hidden">
+        <article class="panel"><div class="panel-head"><h2>Reports</h2></div><div id="reports-content"></div></article>
+      </section>
+      <section id="users-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>User Management</h2></div>
+          <form id="admin-user-form" class="data-form">
+            <input name="name" placeholder="Full name" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="password" type="password" minlength="8" placeholder="Password" required>
+            <select name="role"><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select>
+            <button type="submit">Create User</button>
+          </form>
+          <div id="users-content"></div>
+        </article>
+      </section>
+      <section id="subjects-section" class="section hidden">
+        <article class="panel">
+          <div class="panel-head"><h2>Subject Management</h2></div>
+          <form id="subject-form" class="data-form"><input name="name" placeholder="Subject name" required><input name="code" placeholder="Code" required><input name="semester" type="number" min="1" max="12" value="1" required><button type="submit">Add Subject</button></form>
+          <div id="subjects-content"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+databases:
+  - name: smartedu-db
+    plan: free
+    databaseName: smartedu
+    user: smartedu
+
+services:
+  - type: web
+    name: smartedu-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && python -m alembic upgrade head && python seed_demo.py && python create_gla_student.py && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smartedu-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_NAME
+        value: SMARTEDU-AI
+      - key: ATTENDANCE_REQUIRED_PERCENT
+        value: "75"
+      - key: CORS_ORIGINS
+        value: "*"

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - SMARTEDU-AI</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="login-shell">
+    <section class="login-brand">
+      <div class="brand-icon">S</div>
+      <h1>SMARTEDU-AI</h1>
+      <p>Create your student account.</p>
+    </section>
+    <section class="login-card">
+      <p class="eyebrow">NEW STUDENT</p>
+      <h2>Create account</h2>
+      <form id="register-form">
+        <label>Full name</label>
+        <input name="name" minlength="2" required>
+        <label>Email address</label>
+        <input name="email" type="email" required>
+        <label>Password</label>
+        <input name="password" type="password" minlength="8" required>
+        <input type="hidden" name="role" value="student">
+        <button type="submit">Register</button>
+      </form>
+      <p><a href="/">Back to login</a></p>
+      <div id="register-message" class="error"></div>
+    </section>
+  </div>
+  <script>
+    document.getElementById("register-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const payload = Object.fromEntries(new FormData(event.target).entries());
+      const response = await fetch("/api/auth/register", {
+        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
+      });
+      const result = await response.json();
+      document.getElementById("register-message").textContent =
+        response.ok ? "Registration successful. You can now sign in." : (result.detail || "Registration failed.");
+    });
+  </script>
+</body>
+</html>
